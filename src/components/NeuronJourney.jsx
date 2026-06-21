@@ -47,6 +47,15 @@ function Neuron({ index }) {
   const nucleus = useRef()
   const shell = useRef()
 
+  // Push each neuron off dead-center on a gentle spiral so the camera flies
+  // THROUGH the membrane but PAST the bright core (no center flash), and the
+  // glow lands at varied screen positions instead of behind the text.
+  const offset = useMemo(() => {
+    const angle = index * 2.39996
+    const r = 2.4
+    return [Math.cos(angle) * r, Math.sin(angle) * r * 0.7]
+  }, [index])
+
   // Dendrites radiating out + scattered internal organelles.
   const { dendriteGeo, organelles, dendritePulse } = useMemo(() => {
     const rand = rng(index * 977 + 13)
@@ -110,35 +119,22 @@ function Neuron({ index }) {
   })
 
   return (
-    <group position={[0, 0, -index * SPACING]}>
-      {/* Translucent membrane — camera passes through this to "enter" */}
-      <mesh>
-        <sphereGeometry args={[SOMA_R, 48, 48]} />
-        <meshBasicMaterial
-          color={color}
-          transparent
-          opacity={0.07}
-          side={THREE.BackSide}
-          depthWrite={false}
-          blending={THREE.AdditiveBlending}
-        />
-      </mesh>
-
-      {/* Wireframe membrane lattice */}
+    <group position={[offset[0], offset[1], -index * SPACING]}>
+      {/* Wireframe membrane lattice — the camera passes through this to "enter" */}
       <mesh ref={shell}>
         <icosahedronGeometry args={[SOMA_R, 2]} />
-        <meshBasicMaterial color={color} wireframe transparent opacity={0.22} />
+        <meshBasicMaterial color={color} wireframe transparent opacity={0.18} />
       </mesh>
 
-      {/* Glowing nucleus */}
+      {/* Soft nucleus — dim so passing it never flashes the eyes */}
       <mesh ref={nucleus}>
-        <sphereGeometry args={[0.9, 32, 32]} />
+        <sphereGeometry args={[0.55, 32, 32]} />
         <meshStandardMaterial
           color={color}
           emissive={color}
-          emissiveIntensity={2.4}
-          roughness={0.2}
-          metalness={0.6}
+          emissiveIntensity={0.7}
+          roughness={0.3}
+          metalness={0.5}
         />
       </mesh>
 
@@ -147,9 +143,10 @@ function Neuron({ index }) {
         <PointMaterial
           transparent
           color={color}
-          size={0.12}
+          size={0.07}
           sizeAttenuation
           depthWrite={false}
+          opacity={0.85}
           blending={THREE.AdditiveBlending}
         />
       </Points>
@@ -159,7 +156,7 @@ function Neuron({ index }) {
         <lineBasicMaterial
           color={color}
           transparent
-          opacity={0.5}
+          opacity={0.32}
           blending={THREE.AdditiveBlending}
         />
       </lineSegments>
@@ -168,26 +165,14 @@ function Neuron({ index }) {
       <Points positions={dendritePulse} stride={3}>
         <PointMaterial
           transparent
-          color="#ffffff"
-          size={0.18}
+          color={color}
+          size={0.1}
           sizeAttenuation
           depthWrite={false}
+          opacity={0.9}
           blending={THREE.AdditiveBlending}
         />
       </Points>
-
-      {/* Axon reaching toward the next neuron */}
-      {index < COUNT - 1 && (
-        <mesh position={[0, 0, -SPACING / 2]} rotation={[Math.PI / 2, 0, 0]}>
-          <cylinderGeometry args={[0.04, 0.04, SPACING, 8]} />
-          <meshBasicMaterial
-            color={color}
-            transparent
-            opacity={0.25}
-            blending={THREE.AdditiveBlending}
-          />
-        </mesh>
-      )}
     </group>
   )
 }
@@ -259,9 +244,9 @@ function Scene({ scroll, pointer }) {
 
       <EffectComposer>
         <Bloom
-          intensity={1.1}
-          luminanceThreshold={0.12}
-          luminanceSmoothing={0.9}
+          intensity={0.45}
+          luminanceThreshold={0.4}
+          luminanceSmoothing={0.85}
           mipmapBlur
         />
       </EffectComposer>
@@ -304,8 +289,6 @@ export default function NeuronJourney() {
       >
         <Scene scroll={scroll} pointer={pointer} />
       </Canvas>
-      {/* Subtle vignette so overlaid content stays readable */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_55%,rgba(5,6,10,0.75)_100%)]" />
     </div>
   )
 }

@@ -18,6 +18,10 @@ export default function App() {
         <NeuronJourney />
       </ErrorBoundary>
 
+      {/* Readability scrim: darkens the center (behind text), keeps edges bright
+          so the dive still shows around the content. */}
+      <div className="pointer-events-none fixed inset-0 z-[1] bg-[radial-gradient(ellipse_75%_60%_at_50%_45%,rgba(5,6,10,0.82)_0%,rgba(5,6,10,0.45)_55%,transparent_100%)]" />
+
       {/* Content floats above the 3D */}
       <div className="relative z-10">
         <Navbar />
