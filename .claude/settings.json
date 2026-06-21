@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run *)",
+      "Bash(curl -s http://localhost:5173/)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:5173/)",
+      "Bash(git init *)",
+      "Bash(git branch *)",
+      "Bash(git add *)",
+      "Bash(git -c user.name=\"Sanchit Maheshwari\" -c user.email=\"sanchitmaheshwari77@gmail.com\" commit -q -m \"Initial commit: AI Engineer portfolio \\(Vite + R3F + Tailwind\\)\")",
+      "Bash(git remote *)"
+    ]
+  }
+}

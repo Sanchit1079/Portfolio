@@ -1,0 +1,14 @@
+node_modules
+dist
+dist-ssr
+*.local
+.env
+.env.*
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+*.log
+dev-server.log
+
+# The resume is served from public/resume.pdf; ignore the original drop at root.
+/Sanchit-Maheshwari-Resume.pdf
