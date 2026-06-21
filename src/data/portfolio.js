@@ -7,6 +7,13 @@
 export const profile = {
   name: 'Sanchit Maheshwari',
   role: 'AI Engineer',
+  // Cycled by the hero typewriter effect.
+  roles: [
+    'AI Engineer',
+    'Agentic AI Developer',
+    'LLM Systems Engineer',
+    'Gen-AI Builder',
+  ],
   tagline:
     'I build production Gen-AI and agentic systems — multi-agent platforms, RAG pipelines, and autonomous agents that reason, act, and scale.',
   location: 'Gurugram, India',
