@@ -2,9 +2,6 @@
 //  SINGLE SOURCE OF TRUTH FOR ALL CONTENT
 //  Everything below is populated from Sanchit Maheshwari's resume.
 //  Edit only this file to update the site's content.
-//
-//  TODO(Sanchit): confirm the GitHub & LinkedIn URLs below (the resume links
-//  weren't machine-readable, so these are placeholders).
 // ============================================================================
 
 export const profile = {
@@ -27,8 +24,8 @@ My focus is on shipping reliable AI: durable execution layers, real-time gRPC st
 }
 
 export const socials = [
-  { label: 'GitHub', url: 'https://github.com/', icon: 'github' }, // TODO: confirm
-  { label: 'LinkedIn', url: 'https://www.linkedin.com/', icon: 'linkedin' }, // TODO: confirm
+  { label: 'GitHub', url: 'https://github.com/Sanchit1079', icon: 'github' },
+  { label: 'LinkedIn', url: 'https://www.linkedin.com/in/sanchiitt/', icon: 'linkedin' },
   { label: 'Email', url: 'mailto:sanchitmaheshwari77@gmail.com', icon: 'mail' },
 ]
 
