@@ -42,7 +42,7 @@ export default function About() {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="md:col-span-3"
+          className="glass rounded-2xl p-6 md:col-span-3 md:p-8"
         >
           <p className="whitespace-pre-line text-lg leading-relaxed text-slate-300">
             {profile.bio}

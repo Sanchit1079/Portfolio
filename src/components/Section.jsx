@@ -18,7 +18,7 @@ export default function Section({ id, title, kicker, children, className = '' })
             </p>
           )}
           {title && (
-            <h2 className="text-3xl font-bold text-white md:text-4xl">
+            <h2 className="text-3xl font-bold text-white drop-shadow-[0_2px_16px_rgba(0,0,0,0.85)] md:text-4xl">
               {title}
             </h2>
           )}
